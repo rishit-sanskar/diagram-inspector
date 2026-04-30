@@ -3,36 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diagram.js Inspector Panel</title>
-    <link rel="stylesheet" href="/style.css" />
+    <title>Assignment 1: Click Logger</title>
+    <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
     <div id="app">
-      <div id="canvas"></div>
-      <div id="sidebar">
-        <h2>Inspector Panel</h2>
-        
-        <div class="actions">
-          <button id="pin-btn">Pin Current Element: OFF</button>
-        </div>
-
-        <div id="hover-state" class="state-box">
-          <em>Hovering: None</em>
-        </div>
-
-        <div id="element-details" class="details-box">
-          <h3>Element Details</h3>
-          <p id="detail-id">ID: -</p>
-          <p id="detail-type">Type: -</p>
-          <p id="detail-metrics">Metrics: -</p>
-          <p id="detail-connections">Connections: -</p>
-        </div>
-
-        <div id="history-box" class="history-box">
-          <h3>Click History (Last 5)</h3>
-          <ul id="history-list"></ul>
-        </div>
+      <div id="instructions">
+        <h2>Assignment 1: Click Logger</h2>
+        <p>Click on the shapes or the connection, and open your browser's <strong>Developer Console (F12)</strong> to see the logs!</p>
       </div>
+      <div id="canvas"></div>
     </div>
     <script type="module" src="src/main.js"></script>
   </body>
