@@ -50,3 +50,24 @@ eventBus.on('element.click', function(event) {
   // Log to the console to meet acceptance criteria
   console.log(`Clicked element - ID: ${element.id}, Type: ${elementType}`);
 });
+
+// ==========================================
+// ASSIGNMENT 2: HOVER HIGHLIGHT LOGIC
+// ==========================================
+
+eventBus.on('element.hover', function(event) {
+  // Optional: Ignore the root canvas element so it only logs actual shapes/connections
+  if (event.element.id === root.id) {
+    return;
+  }
+  
+  console.log(`entered: ${event.element.id}`);
+});
+
+eventBus.on('element.out', function(event) {
+  if (event.element.id === root.id) {
+    return;
+  }
+  
+  console.log(`left: ${event.element.id}`);
+});
