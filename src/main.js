@@ -13,6 +13,7 @@ const elementFactory = diagram.get('elementFactory');
 const modeling = diagram.get('modeling');
 const eventBus = diagram.get('eventBus');
 
+const elementRegistry = diagram.get('elementRegistry');
 // --- Create Test Environment ---
 const root = elementFactory.createRoot();
 canvas.setRootElement(root);
@@ -32,42 +33,39 @@ modeling.createConnection(shape1, shape2, {
   ]
 }, root);
 
-// ==========================================
-// ASSIGNMENT 1: CLICK LOGGER LOGIC
-// ==========================================
-
-eventBus.on('element.click', function(event) {
-  const element = event.element;
-
-  // Optional: Ignore clicks on the root canvas element
-  if (element.id === root.id) {
-    return; 
-  }
+// 1. Listen for the built-in 'shape.added' event
+eventBus.on('shape.added', function(event) {
   
-  // Determine type based on the presence of the waypoints array
-  const elementType = element.waypoints ? 'connection' : 'shape';
+  // Use the elementRegistry to count elements that do not have waypoints (shapes)
+  // Note: We also exclude the root element so we are only counting actual drawn shapes
+  const shapes = elementRegistry.filter(el => !el.waypoints && el.id !== root.id);
   
-  // Log to the console to meet acceptance criteria
-  console.log(`Clicked element - ID: ${element.id}, Type: ${elementType}`);
+  // 2. Fire your custom event and pass the total as the payload
+  eventBus.fire('myapp.shapeCount', { total: shapes.length });
 });
 
-// ==========================================
-// ASSIGNMENT 2: HOVER HIGHLIGHT LOGIC
-// ==========================================
-
-eventBus.on('element.hover', function(event) {
-  // Optional: Ignore the root canvas element so it only logs actual shapes/connections
-  if (event.element.id === root.id) {
-    return;
-  }
-  
-  console.log(`entered: ${event.element.id}`);
+// 3. Set up a separate listener for your custom event
+eventBus.on('myapp.shapeCount', function(event) {
+  // Log the payload value to the console
+  console.log(`Running total of shapes: ${event.total}`);
 });
 
-eventBus.on('element.out', function(event) {
-  if (event.element.id === root.id) {
-    return;
-  }
+// --- Add this near your other DOM element selections at the top ---
+const addShapeBtn = document.getElementById('add-shape-btn');
+
+
+// --- Add this anywhere in your main.js file ---
+addShapeBtn.addEventListener('click', () => {
+  // Create a new shape definition
+  const newShape = elementFactory.createShape({ 
+    width: 100, 
+    height: 80 
+  });
   
-  console.log(`left: ${event.element.id}`);
+  // Pick a random X and Y coordinate so they don't stack perfectly on top of each other
+  const randomX = Math.floor(Math.random() * 400) + 100;
+  const randomY = Math.floor(Math.random() * 400) + 100;
+
+  // Add it to the canvas! This automatically fires the 'shape.added' event
+  modeling.createShape(newShape, { x: randomX, y: randomY }, root);
 });
