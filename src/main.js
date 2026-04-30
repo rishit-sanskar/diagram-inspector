@@ -69,3 +69,19 @@ addShapeBtn.addEventListener('click', () => {
   // Add it to the canvas! This automatically fires the 'shape.added' event
   modeling.createShape(newShape, { x: randomX, y: randomY }, root);
 });
+
+function onFirstClick(event) {
+  // Optional: Ignore clicks on the root canvas background
+  if (event.element.id === root.id) {
+    return;
+  }
+
+  // Log your message
+  console.log(`First click detected on element: ${event.element.id}. You won't see this again!`);
+
+  // 2. Unregister THIS exact function immediately after it runs
+  eventBus.off('element.click', onFirstClick);
+}
+
+// 3. Register the listener
+eventBus.on('element.click', onFirstClick);
